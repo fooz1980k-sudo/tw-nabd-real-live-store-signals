@@ -1,12 +1,12 @@
 import { LitElement as T, nothing as E, html as l, css as M } from "lit";
 import { property as W, state as H } from "lit/decorators.js";
-const m = () => window.salla ?? window.Salla, L = async () => {
+const m = () => window.salla ?? window.Salla, O = async () => {
   var t, r;
   try {
     await ((r = (t = m()) == null ? void 0 : t.onReady) == null ? void 0 : r.call(t));
   } catch {
   }
-}, O = () => {
+}, L = () => {
   var t, r, e, n, a;
   try {
     const s = ((r = (t = m()) == null ? void 0 : t.lang) == null ? void 0 : r.locale) ?? ((a = (n = (e = m()) == null ? void 0 : e.config) == null ? void 0 : n.get) == null ? void 0 : a.call(n, "user.language_code"));
@@ -14,7 +14,7 @@ const m = () => window.salla ?? window.Salla, L = async () => {
   } catch {
   }
   return (document.documentElement.lang || "ar").slice(0, 2);
-}, J = () => O() === "en", b = (t, r) => J() ? r : t, y = (t, r = "") => {
+}, J = () => L() === "en", b = (t, r) => J() ? r : t, y = (t, r = "") => {
   if (t == null) return r;
   if (typeof t == "string") {
     const e = t.trim();
@@ -27,7 +27,7 @@ const m = () => window.salla ?? window.Salla, L = async () => {
   }
   if (typeof t == "number" || typeof t == "boolean") return String(t);
   if (typeof t == "object") {
-    const e = t, n = e[O()] ?? e.ar ?? e.en ?? Object.values(e).find((a) => typeof a == "string" && a);
+    const e = t, n = e[L()] ?? e.ar ?? e.en ?? Object.values(e).find((a) => typeof a == "string" && a);
     return typeof n == "string" && n.trim() ? n : r;
   }
   return r;
@@ -46,7 +46,7 @@ const m = () => window.salla ?? window.Salla, L = async () => {
   return Number.isFinite(r) && r > Date.now() ? r : null;
 };
 function K(t) {
-  var c, d, f, h, i, x, _, B, I;
+  var c, d, f, h, i, x, _, I, q;
   const r = p(t == null ? void 0 : t.sale_price), e = p((t == null ? void 0 : t.regular_price) ?? (t == null ? void 0 : t.price)), n = r && r < e ? r : p(t == null ? void 0 : t.price) || e, a = Math.max(p(t == null ? void 0 : t.regular_price), p(t == null ? void 0 : t.price), n), s = (Array.isArray(t == null ? void 0 : t.images) ? t.images : []).map((k) => String((k == null ? void 0 : k.url) ?? k ?? "")).filter(Boolean), o = (t == null ? void 0 : t.sold_quantity) ?? (t == null ? void 0 : t.sold);
   return {
     id: Number(t == null ? void 0 : t.id),
@@ -64,15 +64,15 @@ function K(t) {
     sold: o == null || o === "" || !Number.isFinite(Number(o)) ? null : Number(o),
     endsAt: Y((t == null ? void 0 : t.discount_ends) ?? (t == null ? void 0 : t.sale_end) ?? (t == null ? void 0 : t.discount_end)),
     category: String(((i = t == null ? void 0 : t.category) == null ? void 0 : i.name) ?? ((_ = (x = t == null ? void 0 : t.categories) == null ? void 0 : x[0]) == null ? void 0 : _.name) ?? ""),
-    brand: String(((B = t == null ? void 0 : t.brand) == null ? void 0 : B.name) ?? ""),
-    promo: String(((I = t == null ? void 0 : t.promotion) == null ? void 0 : I.title) ?? (t == null ? void 0 : t.promotion_title) ?? "")
+    brand: String(((I = t == null ? void 0 : t.brand) == null ? void 0 : I.name) ?? ""),
+    promo: String(((q = t == null ? void 0 : t.promotion) == null ? void 0 : q.title) ?? (t == null ? void 0 : t.promotion_title) ?? "")
   };
 }
-const N = /* @__PURE__ */ new Map();
+const z = /* @__PURE__ */ new Map();
 async function A(t, r = [], e = 12) {
-  await L();
+  await O();
   const n = `src:${t}:${r.join(",")}:${e}`;
-  return N.has(n) || N.set(n, (async () => {
+  return z.has(n) || z.set(n, (async () => {
     var o, c, d, f;
     const a = (o = m()) == null ? void 0 : o.product, s = a != null && a.fetch ? a.fetch.bind(a) : (d = (c = a == null ? void 0 : a.api) == null ? void 0 : c.fetch) == null ? void 0 : d.bind(a.api);
     if (!s) return [];
@@ -84,7 +84,7 @@ async function A(t, r = [], e = 12) {
     } catch {
       return [];
     }
-  })()), N.get(n);
+  })()), z.get(n);
 }
 const C = (t) => {
   var r, e;
@@ -97,7 +97,7 @@ const C = (t) => {
 };
 async function X(t, r = 1, e) {
   var n, a, s;
-  await L();
+  await O();
   try {
     return await ((s = (a = (n = m()) == null ? void 0 : n.cart) == null ? void 0 : a.addItem) == null ? void 0 : s.call(a, e ? { id: t, quantity: r, notes: e } : { id: t, quantity: r })), !0;
   } catch {
@@ -117,12 +117,12 @@ const V = (t, r) => {
     (a = (n = (e = m()) == null ? void 0 : e.event) == null ? void 0 : n.on) == null || a.call(n, t, r);
   } catch {
   }
-}, S = "tw_smart_mem_v1", q = () => ({ first: Date.now(), last: 0, visits: 0, srcFirst: "", srcLast: "", seen: {}, carted: [], prices: [], tags: {}, answers: {}, avail: {}, dismissed: {} });
+}, S = "tw_smart_mem_v1", D = () => ({ first: Date.now(), last: 0, visits: 0, srcFirst: "", srcLast: "", seen: {}, carted: [], prices: [], tags: {}, answers: {}, avail: {}, dismissed: {} });
 function P() {
   try {
-    return { ...q(), ...JSON.parse(localStorage.getItem(S) || "{}") };
+    return { ...D(), ...JSON.parse(localStorage.getItem(S) || "{}") };
   } catch {
-    return q();
+    return D();
   }
 }
 function Z(t) {
@@ -145,7 +145,7 @@ function tt() {
     r.visits += 1, r.last = Date.now();
   }) : P();
 }
-const z = (t, r = 1) => G((e) => {
+const N = (t, r = 1) => G((e) => {
   e.seen[t.id] = (e.seen[t.id] || 0) + r, e.prices = [...e.prices.slice(-29), t.price], t.category && (e.tags[t.category] = (e.tags[t.category] || 0) + r);
 });
 let R = !1;
@@ -173,15 +173,15 @@ var nt = Object.defineProperty, it = (t, r, e, n) => {
     (o = t[s]) && (a = o(r, e, a) || a);
   return a && nt(r, e, a), a;
 };
-const st = { tajawal: "Tajawal", cairo: "Cairo", almarai: "Almarai", plex: "IBM Plex Sans Arabic", messiri: "El Messiri", readex: "Readex Pro", kufi: "Noto Kufi Arabic", amiri: "Amiri", rubik: "Rubik" }, j = /* @__PURE__ */ new Set();
-function ot(t) {
-  const r = st[t];
+const ot = { tajawal: "Tajawal", cairo: "Cairo", almarai: "Almarai", plex: "IBM Plex Sans Arabic", messiri: "El Messiri", readex: "Readex Pro", kufi: "Noto Kufi Arabic", amiri: "Amiri", rubik: "Rubik" }, j = /* @__PURE__ */ new Set();
+function st(t) {
+  const r = ot[t];
   if (!r || j.has(r)) return r;
   j.add(r);
   const e = document.createElement("link");
   return e.rel = "stylesheet", e.href = `https://fonts.googleapis.com/css2?family=${encodeURIComponent(r)}:wght@400;500;700;800&display=swap`, document.head.appendChild(e), r;
 }
-const ct = { narrow: "960px", normal: "1240px", wide: "1440px", full: "100%" }, lt = ["none", "0 6px 18px -12px #0003", "0 14px 34px -20px #0004", "0 22px 50px -26px #0005", "0 30px 70px -30px #0007", "0 40px 90px -30px #0009"], F = class F extends T {
+const ct = { narrow: "960px", normal: "1240px", wide: "1440px", full: "100%" }, lt = ["none", "0 6px 18px -12px #0003", "0 14px 34px -20px #0004", "0 22px 50px -26px #0005", "0 30px 70px -30px #0007", "0 40px 90px -30px #0009"], B = class B extends T {
   get c() {
     return this.config ?? {};
   }
@@ -202,19 +202,17 @@ const ct = { narrow: "960px", normal: "1240px", wide: "1440px", full: "100%" }, 
     var r;
     super.disconnectedCallback(), (r = this.io) == null || r.disconnect();
   }
-  /** Hidden by the merchant's schedule or device rule? */
+  /** Hidden by the merchant's device rule? */
   hiddenNow() {
-    const r = this.c, e = Date.now(), n = Date.parse(String(r.s_from || "")), a = Date.parse(String(r.s_to || ""));
-    if (Number.isFinite(n) && e < n || Number.isFinite(a) && e > a) return !0;
-    const s = et();
-    return !!(u(r.s_hide_mobile) && s === "mobile" || u(r.s_hide_desktop) && s !== "mobile");
+    const r = this.c, e = et();
+    return !!(u(r.s_hide_mobile) && e === "mobile" || u(r.s_hide_desktop) && e !== "mobile");
   }
   vars(r = "") {
     const e = this.c, n = [], a = (o, c) => {
       c !== "" && c != null && n.push(`${o}:${c}`);
     };
-    a("--a", e.s_accent || ""), a("--a2", e.s_accent2 || ""), a("--bgc", e.s_bg || ""), a("--fgc", e.s_text || ""), a("--cardc", e.s_card || ""), a("--r", `${g(e.s_radius, 22)}px`), a("--gap", `${g(e.s_gap, 18)}px`), a("--ts", `${g(e.s_title_size, 38)}px`), a("--fs", `${g(e.s_text_size, 16)}px`), a("--pt", `${g(e.s_pad_top, 56)}px`), a("--pb", `${g(e.s_pad_bottom, 56)}px`), a("--maxw", ct[v(e.s_width, "normal")] ?? "1240px"), a("--sh", lt[Math.max(0, Math.min(5, g(e.s_shadow, 2)))]), a("--ms", `${g(e.s_anim_ms, 700)}ms`), a("--ov", String(g(e.s_overlay, 45) / 100)), e.s_bg_image && a("--bgimg", `url("${String(e.s_bg_image)}")`);
-    const s = ot(v(e.s_font, "inherit"));
+    u(e.s_custom_colors) && (a("--a", e.s_accent || ""), a("--a2", e.s_accent2 || ""), a("--bgc", e.s_bg || ""), a("--fgc", e.s_text || ""), a("--cardc", e.s_card || "")), a("--r", `${g(e.s_radius, 22)}px`), a("--gap", `${g(e.s_gap, 18)}px`), a("--ts", `${g(e.s_title_size, 38)}px`), a("--fs", `${g(e.s_text_size, 16)}px`), a("--pt", `${g(e.s_pad_top, 56)}px`), a("--pb", `${g(e.s_pad_bottom, 56)}px`), a("--maxw", ct[v(e.s_width, "normal")] ?? "1240px"), a("--sh", lt[Math.max(0, Math.min(5, g(e.s_shadow, 2)))]), a("--ms", `${g(e.s_anim_ms, 700)}ms`), a("--ov", String(g(e.s_overlay, 45) / 100)), e.s_bg_image && a("--bgimg", `url("${String(e.s_bg_image)}")`);
+    const s = st(v(e.s_font, "inherit"));
     return s && a("font-family", `'${s}', inherit`), n.join(";") + (r ? ";" + r : "");
   }
   cls() {
@@ -247,8 +245,8 @@ const ct = { narrow: "960px", normal: "1240px", wide: "1440px", full: "100%" }, 
   card(r, e = {}) {
     var n;
     return l`<article class="pc ${r.available ? "" : "oos"}">
-      <a class="ph" href=${r.url} @click=${() => z(r)}><img src=${r.image} alt=${r.name} loading="lazy" />${(n = e.badges) != null && n.length ? l`<span class="badges">${e.badges}</span>` : ""}</a>
-      <div class="pb"><a class="pn" href=${r.url} @click=${() => z(r)}>${r.name}</a>
+      <a class="ph" href=${r.url} @click=${() => N(r)}><img src=${r.image} alt=${r.name} loading="lazy" />${(n = e.badges) != null && n.length ? l`<span class="badges">${e.badges}</span>` : ""}</a>
+      <div class="pb"><a class="pn" href=${r.url} @click=${() => N(r)}>${r.name}</a>
         <div class="pr"><b>${C(r.price)}</b>${r.regular > r.price ? l`<s>${C(r.regular)}</s>` : ""}</div>
         ${e.rating !== !1 && r.rating > 0 ? l`<div class="rt">★ ${r.rating.toFixed(1)}${r.ratingCount ? l` <small>(${r.ratingCount})</small>` : ""}</div>` : ""}
         ${e.extra ?? ""}
@@ -256,10 +254,10 @@ const ct = { narrow: "960px", normal: "1240px", wide: "1440px", full: "100%" }, 
       </div></article>`;
   }
   async add(r, e = 1, n) {
-    z(r, 3), await X(r.id, e, n) ? Q(b("تمت الإضافة للسلة", "Added to cart")) : location.href = r.url;
+    N(r, 3), await X(r.id, e, n) ? Q(b("تمت الإضافة للسلة", "Added to cart")) : location.href = r.url;
   }
 };
-F.base = M`
+B.base = M`
   :host { display: block; font-family: inherit; direction: inherit;
     --A: var(--a, var(--color-primary, #b88a44)); --A2: var(--a2, color-mix(in srgb, var(--A) 55%, #000)); --BG: var(--bgc, transparent); --FG: var(--fgc, inherit); --CARD: var(--cardc, #fff); --LINE: color-mix(in srgb, currentColor 14%, transparent); }
   :host([hidden]) { display: none; }
@@ -275,6 +273,8 @@ F.base = M`
   .th-glass .pc, .th-glass .panel { backdrop-filter: blur(14px); }
   .th-accent { --BG: var(--bgc, linear-gradient(135deg, var(--A), var(--A2))); --FG: var(--fgc, #fff); --CARD: var(--cardc, rgba(255,255,255,.12)); }
   .th-dark, .th-midnight, .th-accent { --LINE: rgba(255,255,255,.14); }
+  /* On dark themes a dark store colour disappears; lift it so icons, prices and buttons stay readable. */
+  .th-dark, .th-midnight { --A: color-mix(in srgb, var(--a, var(--color-primary, #b88a44)) 62%, #fff); } .th-dark .btn:not(.ghost), .th-midnight .btn:not(.ghost) { color: #111; } .th-dark .bdg:not(.alt):not(.ok):not(.warn):not(.soft), .th-midnight .bdg:not(.alt):not(.ok):not(.warn):not(.soft) { color: #111; }
   .pt-dots { background-image: radial-gradient(color-mix(in srgb, currentColor 12%, transparent) 1px, transparent 1.4px), var(--BG); background-size: 18px 18px, auto; }
   .pt-grid { background-image: linear-gradient(var(--LINE) 1px, transparent 1px), linear-gradient(90deg, var(--LINE) 1px, transparent 1px), var(--BG); background-size: 36px 36px, 36px 36px, auto; }
   .pt-arabesque { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cpath d='M28 4l7 17 17 7-17 7-7 17-7-17-17-7 17-7z' fill='none' stroke='%23999' stroke-opacity='.18'/%3E%3C/svg%3E"), var(--BG); }
@@ -329,7 +329,7 @@ F.base = M`
   .stagger .wrap > *:nth-child(2) { transition-delay: .08s; } .stagger .wrap > *:nth-child(3) { transition-delay: .16s; } .stagger .wrap > *:nth-child(4) { transition-delay: .24s; }
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } :host .sec .wrap > * { opacity: 1 !important; transform: none !important; filter: none !important; } }
   `;
-let w = F;
+let w = B;
 it([
   W({ type: Object })
 ], w.prototype, "config");
@@ -338,7 +338,7 @@ var dt = Object.defineProperty, gt = (t, r, e, n) => {
     (o = t[s]) && (a = o(r, e, a) || a);
   return a && dt(r, e, a), a;
 };
-const D = class D extends w {
+const F = class F extends w {
   constructor() {
     super(...arguments), this.facts = [];
   }
@@ -362,13 +362,13 @@ const D = class D extends w {
     return l`<div class=${this.cls()} style=${this.vars(`padding:${g(r.s_pad_top, 0)}px 0 ${g(r.s_pad_bottom, 0)}px`)}><div class="tk" style=${`--tkbg:${r.bar_bg || "#111"};--tkfg:${r.bar_text || "#fff"};--spd:${g(r.speed, 40)}s;--tkr:${g(r.s_radius, 0)}px;--dx:${n ? "100%" : "-100%"}`}>${e}${e}</div></div>`;
   }
 };
-D.styles = [w.base, M`
+F.styles = [w.base, M`
     .tk { display: flex; overflow: hidden; background: var(--tkbg, #111); color: var(--tkfg, #fff); border-radius: var(--tkr, 0); padding: 12px 0; font-weight: 700; font-size: 14px; mask: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
     .run { display: flex; gap: 40px; padding-inline-end: 40px; flex: none; animation: run var(--spd, 40s) linear infinite; } .tk:hover .run { animation-play-state: paused; }
     @keyframes run { to { transform: translateX(var(--dx, 100%)); } }
     .f { display: inline-flex; gap: 8px; align-items: center; white-space: nowrap; color: inherit; text-decoration: none; } .f::after { content: '✦'; margin-inline-start: 32px; opacity: .4; }
   `];
-let $ = D;
+let $ = F;
 gt([
   H()
 ], $.prototype, "facts");

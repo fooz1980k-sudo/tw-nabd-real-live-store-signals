@@ -1,53 +1,53 @@
-import { LitElement as U, nothing as q, html as o, css as T } from "lit";
+import { LitElement as U, nothing as F, html as o, css as T } from "lit";
 import { property as Y, state as C } from "lit/decorators.js";
-const g = () => window.salla ?? window.Salla, S = async () => {
-  var t, e;
+const u = () => window.salla ?? window.Salla, S = async () => {
+  var t, a;
   try {
-    await ((e = (t = g()) == null ? void 0 : t.onReady) == null ? void 0 : e.call(t));
+    await ((a = (t = u()) == null ? void 0 : t.onReady) == null ? void 0 : a.call(t));
   } catch {
   }
 }, W = () => {
-  var t, e, a, r, i;
+  var t, a, e, r, i;
   try {
-    const s = ((e = (t = g()) == null ? void 0 : t.lang) == null ? void 0 : e.locale) ?? ((i = (r = (a = g()) == null ? void 0 : a.config) == null ? void 0 : r.get) == null ? void 0 : i.call(r, "user.language_code"));
+    const s = ((a = (t = u()) == null ? void 0 : t.lang) == null ? void 0 : a.locale) ?? ((i = (r = (e = u()) == null ? void 0 : e.config) == null ? void 0 : r.get) == null ? void 0 : i.call(r, "user.language_code"));
     if (typeof s == "string" && s) return s.slice(0, 2);
   } catch {
   }
   return (document.documentElement.lang || "ar").slice(0, 2);
-}, K = () => W() === "en", l = (t, e) => K() ? e : t, y = (t, e = "") => {
-  if (t == null) return e;
+}, K = () => W() === "en", l = (t, a) => K() ? a : t, y = (t, a = "") => {
+  if (t == null) return a;
   if (typeof t == "string") {
-    const a = t.trim();
-    if (a.startsWith("{") && a.endsWith("}"))
+    const e = t.trim();
+    if (e.startsWith("{") && e.endsWith("}"))
       try {
-        return y(JSON.parse(a), e);
+        return y(JSON.parse(e), a);
       } catch {
       }
-    return a || e;
+    return e || a;
   }
   if (typeof t == "number" || typeof t == "boolean") return String(t);
   if (typeof t == "object") {
-    const a = t, r = a[W()] ?? a.ar ?? a.en ?? Object.values(a).find((i) => typeof i == "string" && i);
-    return typeof r == "string" && r.trim() ? r : e;
+    const e = t, r = e[W()] ?? e.ar ?? e.en ?? Object.values(e).find((i) => typeof i == "string" && i);
+    return typeof r == "string" && r.trim() ? r : a;
   }
-  return e;
-}, p = (t, e = "") => {
-  const a = Array.isArray(t) ? t[0] : t, r = typeof a == "object" && a ? a.value : a;
-  return r == null || r === "" ? e : String(r);
-}, d = (t, e = 0) => {
-  const a = Number(t);
-  return t === "" || t == null || !Number.isFinite(a) ? e : a;
-}, f = (t, e = !1) => t == null || t === "" ? e : t === !0 || t === "true" || t === 1 || t === "1", m = (t) => {
-  const e = typeof t == "object" && t ? t.amount : t, a = Number(e);
-  return Number.isFinite(a) ? a : 0;
+  return a;
+}, p = (t, a = "") => {
+  const e = Array.isArray(t) ? t[0] : t, r = typeof e == "object" && e ? e.value : e;
+  return r == null || r === "" ? a : String(r);
+}, d = (t, a = 0) => {
+  const e = Number(t);
+  return t === "" || t == null || !Number.isFinite(e) ? a : e;
+}, h = (t, a = !1) => t == null || t === "" ? a : t === !0 || t === "true" || t === 1 || t === "1", m = (t) => {
+  const a = typeof t == "object" && t ? t.amount : t, e = Number(a);
+  return Number.isFinite(e) ? e : 0;
 }, X = (t) => {
   if (!t) return null;
-  const e = typeof t == "number" ? t < 1e12 ? t * 1e3 : t : Date.parse(String(t).replace(" ", "T"));
-  return Number.isFinite(e) && e > Date.now() ? e : null;
+  const a = typeof t == "number" ? t < 1e12 ? t * 1e3 : t : Date.parse(String(t).replace(" ", "T"));
+  return Number.isFinite(a) && a > Date.now() ? a : null;
 };
 function H(t) {
-  var c, h, b, v, u, D, _, B, j;
-  const e = m(t == null ? void 0 : t.sale_price), a = m((t == null ? void 0 : t.regular_price) ?? (t == null ? void 0 : t.price)), r = e && e < a ? e : m(t == null ? void 0 : t.price) || a, i = Math.max(m(t == null ? void 0 : t.regular_price), m(t == null ? void 0 : t.price), r), s = (Array.isArray(t == null ? void 0 : t.images) ? t.images : []).map(($) => String(($ == null ? void 0 : $.url) ?? $ ?? "")).filter(Boolean), n = (t == null ? void 0 : t.sold_quantity) ?? (t == null ? void 0 : t.sold);
+  var c, b, f, v, g, G, _, j, q;
+  const a = m(t == null ? void 0 : t.sale_price), e = m((t == null ? void 0 : t.regular_price) ?? (t == null ? void 0 : t.price)), r = a && a < e ? a : m(t == null ? void 0 : t.price) || e, i = Math.max(m(t == null ? void 0 : t.regular_price), m(t == null ? void 0 : t.price), r), s = (Array.isArray(t == null ? void 0 : t.images) ? t.images : []).map(($) => String(($ == null ? void 0 : $.url) ?? $ ?? "")).filter(Boolean), n = (t == null ? void 0 : t.sold_quantity) ?? (t == null ? void 0 : t.sold);
   return {
     id: Number(t == null ? void 0 : t.id),
     name: String((t == null ? void 0 : t.name) ?? ""),
@@ -57,26 +57,26 @@ function H(t) {
     price: r,
     regular: i,
     discount: i > r ? Math.round((1 - r / i) * 100) : 0,
-    rating: m(((h = t == null ? void 0 : t.rating) == null ? void 0 : h.stars) ?? ((b = t == null ? void 0 : t.rating) == null ? void 0 : b.rate) ?? (t == null ? void 0 : t.rating)),
+    rating: m(((b = t == null ? void 0 : t.rating) == null ? void 0 : b.stars) ?? ((f = t == null ? void 0 : t.rating) == null ? void 0 : f.rate) ?? (t == null ? void 0 : t.rating)),
     ratingCount: m((v = t == null ? void 0 : t.rating) == null ? void 0 : v.count),
     qty: (t == null ? void 0 : t.quantity) == null || t != null && t.unlimited_quantity ? null : m(t == null ? void 0 : t.quantity),
     available: (t == null ? void 0 : t.is_available) !== !1 && (t == null ? void 0 : t.status) !== "out" && !((t == null ? void 0 : t.quantity) === 0 && !(t != null && t.unlimited_quantity)),
     sold: n == null || n === "" || !Number.isFinite(Number(n)) ? null : Number(n),
     endsAt: X((t == null ? void 0 : t.discount_ends) ?? (t == null ? void 0 : t.sale_end) ?? (t == null ? void 0 : t.discount_end)),
-    category: String(((u = t == null ? void 0 : t.category) == null ? void 0 : u.name) ?? ((_ = (D = t == null ? void 0 : t.categories) == null ? void 0 : D[0]) == null ? void 0 : _.name) ?? ""),
-    brand: String(((B = t == null ? void 0 : t.brand) == null ? void 0 : B.name) ?? ""),
-    promo: String(((j = t == null ? void 0 : t.promotion) == null ? void 0 : j.title) ?? (t == null ? void 0 : t.promotion_title) ?? "")
+    category: String(((g = t == null ? void 0 : t.category) == null ? void 0 : g.name) ?? ((_ = (G = t == null ? void 0 : t.categories) == null ? void 0 : G[0]) == null ? void 0 : _.name) ?? ""),
+    brand: String(((j = t == null ? void 0 : t.brand) == null ? void 0 : j.name) ?? ""),
+    promo: String(((q = t == null ? void 0 : t.promotion) == null ? void 0 : q.title) ?? (t == null ? void 0 : t.promotion_title) ?? "")
   };
 }
-const Q = (t) => (Array.isArray(t) ? t : []).map((e) => Number(typeof e == "object" && e ? e.value : e)).filter((e) => Number.isFinite(e) && e > 0), w = /* @__PURE__ */ new Map();
+const Q = (t) => (Array.isArray(t) ? t : []).map((a) => Number(typeof a == "object" && a ? a.value : a)).filter((a) => Number.isFinite(a) && a > 0), w = /* @__PURE__ */ new Map();
 async function V(t) {
   var r, i, s;
-  const e = (r = g()) == null ? void 0 : r.product;
-  if (!e) return null;
-  const a = e.getDetails ? e.getDetails.bind(e) : (s = (i = e.api) == null ? void 0 : i.getDetails) == null ? void 0 : s.bind(e.api);
+  const a = (r = u()) == null ? void 0 : r.product;
   if (!a) return null;
+  const e = a.getDetails ? a.getDetails.bind(a) : (s = (i = a.api) == null ? void 0 : i.getDetails) == null ? void 0 : s.bind(a.api);
+  if (!e) return null;
   try {
-    const n = await a(t, ["images", "sold_quantity", "category"]), c = H((n == null ? void 0 : n.data) ?? n);
+    const n = await e(t, ["images", "sold_quantity", "category"]), c = H((n == null ? void 0 : n.data) ?? n);
     return c.name ? c : null;
   } catch {
     return null;
@@ -84,61 +84,61 @@ async function V(t) {
 }
 async function Z(t) {
   await S();
-  const e = "ids:" + t.join(",");
-  return w.has(e) || w.set(e, Promise.all(t.map(V)).then((a) => a.filter((r) => !!r))), w.get(e);
+  const a = "ids:" + t.join(",");
+  return w.has(a) || w.set(a, Promise.all(t.map(V)).then((e) => e.filter((r) => !!r))), w.get(a);
 }
-async function R(t, e = [], a = 12) {
+async function R(t, a = [], e = 12) {
   await S();
-  const r = `src:${t}:${e.join(",")}:${a}`;
+  const r = `src:${t}:${a.join(",")}:${e}`;
   return w.has(r) || w.set(r, (async () => {
-    var n, c, h, b;
-    const i = (n = g()) == null ? void 0 : n.product, s = i != null && i.fetch ? i.fetch.bind(i) : (h = (c = i == null ? void 0 : i.api) == null ? void 0 : c.fetch) == null ? void 0 : h.bind(i.api);
+    var n, c, b, f;
+    const i = (n = u()) == null ? void 0 : n.product, s = i != null && i.fetch ? i.fetch.bind(i) : (b = (c = i == null ? void 0 : i.api) == null ? void 0 : c.fetch) == null ? void 0 : b.bind(i.api);
     if (!s) return [];
     try {
-      const v = { source: t, per_page: a };
-      e.length && (v.source_value = e);
-      const u = await s(v);
-      return (Array.isArray(u == null ? void 0 : u.data) ? u.data : Array.isArray(u) ? u : ((b = u == null ? void 0 : u.data) == null ? void 0 : b.products) ?? []).map(H).filter((_) => _.name).slice(0, a);
+      const v = { source: t, per_page: e };
+      a.length && (v.source_value = a);
+      const g = await s(v);
+      return (Array.isArray(g == null ? void 0 : g.data) ? g.data : Array.isArray(g) ? g : ((f = g == null ? void 0 : g.data) == null ? void 0 : f.products) ?? []).map(H).filter((_) => _.name).slice(0, e);
     } catch {
       return [];
     }
   })()), w.get(r);
 }
-async function tt(t, e = "best_selling", a = 12) {
+async function tt(t, a = "best_selling", e = 12) {
   const r = Q(t);
-  if (r.length) return { items: (await Z(r)).slice(0, a), auto: !1 };
-  let i = await R(e, [], a);
-  return !i.length && e !== "latest" && (i = await R("latest", [], a)), { items: i, auto: !0 };
+  if (r.length) return { items: (await Z(r)).slice(0, e), auto: !1 };
+  let i = await R(a, [], e);
+  return !i.length && a !== "latest" && (i = await R("latest", [], e)), { items: i, auto: !0 };
 }
 const L = (t) => {
-  var e, a;
+  var a, e;
   try {
-    const r = (a = (e = g()) == null ? void 0 : e.money) == null ? void 0 : a.call(e, t);
+    const r = (e = (a = u()) == null ? void 0 : a.money) == null ? void 0 : e.call(a, t);
     if (r) return String(r);
   } catch {
   }
   return `${Math.round(t * 100) / 100} ${l("ر.س", "SAR")}`;
 };
-async function et(t, e = 1, a) {
+async function at(t, a = 1, e) {
   var r, i, s;
   await S();
   try {
-    return await ((s = (i = (r = g()) == null ? void 0 : r.cart) == null ? void 0 : i.addItem) == null ? void 0 : s.call(i, a ? { id: t, quantity: e, notes: a } : { id: t, quantity: e })), !0;
+    return await ((s = (i = (r = u()) == null ? void 0 : r.cart) == null ? void 0 : i.addItem) == null ? void 0 : s.call(i, e ? { id: t, quantity: a, notes: e } : { id: t, quantity: a })), !0;
   } catch {
     return !1;
   }
 }
-function J(t, e = !0) {
-  var a, r, i;
+function J(t, a = !0) {
+  var e, r, i;
   try {
-    (i = e ? (a = g()) == null ? void 0 : a.success : (r = g()) == null ? void 0 : r.error) == null || i(t);
+    (i = a ? (e = u()) == null ? void 0 : e.success : (r = u()) == null ? void 0 : r.error) == null || i(t);
   } catch {
   }
 }
-const at = (t, e) => {
-  var a, r, i;
+const et = (t, a) => {
+  var e, r, i;
   try {
-    (i = (r = (a = g()) == null ? void 0 : a.event) == null ? void 0 : r.on) == null || i.call(r, t, e);
+    (i = (r = (e = u()) == null ? void 0 : e.event) == null ? void 0 : r.on) == null || i.call(r, t, a);
   } catch {
   }
 }, A = "tw_smart_mem_v1", M = () => ({ first: Date.now(), last: 0, visits: 0, srcFirst: "", srcLast: "", seen: {}, carted: [], prices: [], tags: {}, answers: {}, avail: {}, dismissed: {} });
@@ -156,8 +156,8 @@ function rt(t) {
   }
 }
 function N(t) {
-  const e = E();
-  return t(e), rt(e), e;
+  const a = E();
+  return t(a), rt(a), a;
 }
 function it() {
   let t = !1;
@@ -165,26 +165,26 @@ function it() {
     t = !sessionStorage.getItem(A), sessionStorage.setItem(A, "1");
   } catch {
   }
-  return t ? N((e) => {
-    e.visits += 1, e.last = Date.now();
+  return t ? N((a) => {
+    a.visits += 1, a.last = Date.now();
   }) : E();
 }
-const G = (t, e = 1) => N((a) => {
-  a.seen[t.id] = (a.seen[t.id] || 0) + e, a.prices = [...a.prices.slice(-29), t.price], t.category && (a.tags[t.category] = (a.tags[t.category] || 0) + e);
+const D = (t, a = 1) => N((e) => {
+  e.seen[t.id] = (e.seen[t.id] || 0) + a, e.prices = [...e.prices.slice(-29), t.price], t.category && (e.tags[t.category] = (e.tags[t.category] || 0) + a);
 });
 let O = !1;
 function nt() {
-  O || (O = !0, at("cart::item.added", (t) => {
-    var a;
-    const e = Number(((a = t == null ? void 0 : t.data) == null ? void 0 : a.product_id) ?? 0);
-    e && N((r) => {
-      r.carted.includes(e) || (r.carted = [...r.carted.slice(-40), e]);
+  O || (O = !0, et("cart::item.added", (t) => {
+    var e;
+    const a = Number(((e = t == null ? void 0 : t.data) == null ? void 0 : e.product_id) ?? 0);
+    a && N((r) => {
+      r.carted.includes(a) || (r.carted = [...r.carted.slice(-40), a]);
     });
   }));
 }
 const st = () => {
-  const t = innerWidth, e = navigator.userAgent;
-  return /iPad|Tablet/i.test(e) || t >= 700 && t < 1024 && "ontouchstart" in window ? "tablet" : /Mobi|Android|iPhone/i.test(e) || t < 700 ? "mobile" : "desktop";
+  const t = innerWidth, a = navigator.userAgent;
+  return /iPad|Tablet/i.test(a) || t >= 700 && t < 1024 && "ontouchstart" in window ? "tablet" : /Mobi|Android|iPhone/i.test(a) || t < 700 ? "mobile" : "desktop";
 }, ot = () => {
   try {
     return window.top !== window.self || /[?&](preview|edit_mode|theme_preview)=/.test(location.search);
@@ -192,20 +192,20 @@ const st = () => {
     return !0;
   }
 };
-var ct = Object.defineProperty, lt = (t, e, a, r) => {
+var ct = Object.defineProperty, lt = (t, a, e, r) => {
   for (var i = void 0, s = t.length - 1, n; s >= 0; s--)
-    (n = t[s]) && (i = n(e, a, i) || i);
-  return i && ct(e, a, i), i;
+    (n = t[s]) && (i = n(a, e, i) || i);
+  return i && ct(a, e, i), i;
 };
 const dt = { tajawal: "Tajawal", cairo: "Cairo", almarai: "Almarai", plex: "IBM Plex Sans Arabic", messiri: "El Messiri", readex: "Readex Pro", kufi: "Noto Kufi Arabic", amiri: "Amiri", rubik: "Rubik" }, P = /* @__PURE__ */ new Set();
-function ut(t) {
-  const e = dt[t];
-  if (!e || P.has(e)) return e;
-  P.add(e);
-  const a = document.createElement("link");
-  return a.rel = "stylesheet", a.href = `https://fonts.googleapis.com/css2?family=${encodeURIComponent(e)}:wght@400;500;700;800&display=swap`, document.head.appendChild(a), e;
+function gt(t) {
+  const a = dt[t];
+  if (!a || P.has(a)) return a;
+  P.add(a);
+  const e = document.createElement("link");
+  return e.rel = "stylesheet", e.href = `https://fonts.googleapis.com/css2?family=${encodeURIComponent(a)}:wght@400;500;700;800&display=swap`, document.head.appendChild(e), a;
 }
-const gt = { narrow: "960px", normal: "1240px", wide: "1440px", full: "100%" }, ht = ["none", "0 6px 18px -12px #0003", "0 14px 34px -20px #0004", "0 22px 50px -26px #0005", "0 30px 70px -30px #0007", "0 40px 90px -30px #0009"], I = class I extends U {
+const ut = { narrow: "960px", normal: "1240px", wide: "1440px", full: "100%" }, ht = ["none", "0 6px 18px -12px #0003", "0 14px 34px -20px #0004", "0 22px 50px -26px #0005", "0 30px 70px -30px #0007", "0 40px 90px -30px #0009"], I = class I extends U {
   get c() {
     return this.config ?? {};
   }
@@ -217,70 +217,68 @@ const gt = { narrow: "960px", normal: "1240px", wide: "1440px", full: "100%" }, 
       this.setAttribute("in", "");
       return;
     }
-    this.io = new IntersectionObserver((e) => {
-      var a;
-      e.some((r) => r.isIntersecting) && (this.setAttribute("in", ""), (a = this.io) == null || a.disconnect());
+    this.io = new IntersectionObserver((a) => {
+      var e;
+      a.some((r) => r.isIntersecting) && (this.setAttribute("in", ""), (e = this.io) == null || e.disconnect());
     }, { threshold: 0.12 }), this.io.observe(this);
   }
   disconnectedCallback() {
-    var e;
-    super.disconnectedCallback(), (e = this.io) == null || e.disconnect();
+    var a;
+    super.disconnectedCallback(), (a = this.io) == null || a.disconnect();
   }
-  /** Hidden by the merchant's schedule or device rule? */
+  /** Hidden by the merchant's device rule? */
   hiddenNow() {
-    const e = this.c, a = Date.now(), r = Date.parse(String(e.s_from || "")), i = Date.parse(String(e.s_to || ""));
-    if (Number.isFinite(r) && a < r || Number.isFinite(i) && a > i) return !0;
-    const s = st();
-    return !!(f(e.s_hide_mobile) && s === "mobile" || f(e.s_hide_desktop) && s !== "mobile");
+    const a = this.c, e = st();
+    return !!(h(a.s_hide_mobile) && e === "mobile" || h(a.s_hide_desktop) && e !== "mobile");
   }
-  vars(e = "") {
-    const a = this.c, r = [], i = (n, c) => {
+  vars(a = "") {
+    const e = this.c, r = [], i = (n, c) => {
       c !== "" && c != null && r.push(`${n}:${c}`);
     };
-    i("--a", a.s_accent || ""), i("--a2", a.s_accent2 || ""), i("--bgc", a.s_bg || ""), i("--fgc", a.s_text || ""), i("--cardc", a.s_card || ""), i("--r", `${d(a.s_radius, 22)}px`), i("--gap", `${d(a.s_gap, 18)}px`), i("--ts", `${d(a.s_title_size, 38)}px`), i("--fs", `${d(a.s_text_size, 16)}px`), i("--pt", `${d(a.s_pad_top, 56)}px`), i("--pb", `${d(a.s_pad_bottom, 56)}px`), i("--maxw", gt[p(a.s_width, "normal")] ?? "1240px"), i("--sh", ht[Math.max(0, Math.min(5, d(a.s_shadow, 2)))]), i("--ms", `${d(a.s_anim_ms, 700)}ms`), i("--ov", String(d(a.s_overlay, 45) / 100)), a.s_bg_image && i("--bgimg", `url("${String(a.s_bg_image)}")`);
-    const s = ut(p(a.s_font, "inherit"));
-    return s && i("font-family", `'${s}', inherit`), r.join(";") + (e ? ";" + e : "");
+    h(e.s_custom_colors) && (i("--a", e.s_accent || ""), i("--a2", e.s_accent2 || ""), i("--bgc", e.s_bg || ""), i("--fgc", e.s_text || ""), i("--cardc", e.s_card || "")), i("--r", `${d(e.s_radius, 22)}px`), i("--gap", `${d(e.s_gap, 18)}px`), i("--ts", `${d(e.s_title_size, 38)}px`), i("--fs", `${d(e.s_text_size, 16)}px`), i("--pt", `${d(e.s_pad_top, 56)}px`), i("--pb", `${d(e.s_pad_bottom, 56)}px`), i("--maxw", ut[p(e.s_width, "normal")] ?? "1240px"), i("--sh", ht[Math.max(0, Math.min(5, d(e.s_shadow, 2)))]), i("--ms", `${d(e.s_anim_ms, 700)}ms`), i("--ov", String(d(e.s_overlay, 45) / 100)), e.s_bg_image && i("--bgimg", `url("${String(e.s_bg_image)}")`);
+    const s = gt(p(e.s_font, "inherit"));
+    return s && i("font-family", `'${s}', inherit`), r.join(";") + (a ? ";" + a : "");
   }
   cls() {
-    const e = this.c;
+    const a = this.c;
     return [
       "sec",
-      `th-${p(e.s_theme, "auto")}`,
-      `al-${p(e.s_align, "start")}`,
-      `an-${p(e.s_anim, "rise")}`,
-      `pt-${p(e.s_pattern, "none")}`,
-      `bs-${p(e.s_btn_style, "pill")}`,
-      f(e.s_border) ? "bordered" : "",
-      f(e.s_stagger, !0) ? "stagger" : "",
-      e.s_bg_image ? "has-img" : ""
+      `th-${p(a.s_theme, "auto")}`,
+      `al-${p(a.s_align, "start")}`,
+      `an-${p(a.s_anim, "rise")}`,
+      `pt-${p(a.s_pattern, "none")}`,
+      `bs-${p(a.s_btn_style, "pill")}`,
+      h(a.s_border) ? "bordered" : "",
+      h(a.s_stagger, !0) ? "stagger" : "",
+      a.s_bg_image ? "has-img" : ""
     ].join(" ");
   }
   /** Section shell with the optional eyebrow, title and subtitle the merchant set (defaults are smart, in both languages). */
-  shell(e, a = {}, r = "", i = "", s = !0) {
-    if (this.hiddenNow()) return q;
-    const n = this.c, c = y(n.eyebrow, a.eyebrow ?? ""), h = y(n.title, a.title ?? ""), b = y(n.subtitle, a.sub ?? ""), v = s && f(n.s_show_head, !0) && (c || h || b);
-    return o`<section class="${this.cls()} ${r}" style=${this.vars(i)} id=${String(n.s_anchor || "") || q}>
-      <div class="wrap">${v ? o`<header class="head">${c ? o`<span class="eyebrow">${c}</span>` : ""}${h ? o`<h2 class="title">${h}</h2>` : ""}${b ? o`<p class="sub">${b}</p>` : ""}</header>` : ""}
-      ${e}</div></section>`;
+  shell(a, e = {}, r = "", i = "", s = !0) {
+    if (this.hiddenNow()) return F;
+    const n = this.c, c = y(n.eyebrow, e.eyebrow ?? ""), b = y(n.title, e.title ?? ""), f = y(n.subtitle, e.sub ?? ""), v = s && h(n.s_show_head, !0) && (c || b || f);
+    return o`<section class="${this.cls()} ${r}" style=${this.vars(i)} id=${String(n.s_anchor || "") || F}>
+      <div class="wrap">${v ? o`<header class="head">${c ? o`<span class="eyebrow">${c}</span>` : ""}${b ? o`<h2 class="title">${b}</h2>` : ""}${f ? o`<p class="sub">${f}</p>` : ""}</header>` : ""}
+      ${a}</div></section>`;
   }
   /** Setup hints for the merchant, shown only inside Salla's theme editor preview, never to shoppers. */
-  hints(e) {
-    const a = e.filter(Boolean);
-    return !a.length || !ot() || !f(this.c.s_hints, !0) ? "" : o`<aside class="hints" role="note"><b>💡 ${l("مساعد الإعداد (يظهر لك فقط)", "Setup assistant (only you see this)")}</b><ul>${a.map((r) => o`<li>${r}</li>`)}</ul></aside>`;
+  hints(a) {
+    const e = a.filter(Boolean);
+    return !e.length || !ot() || !h(this.c.s_hints, !0) ? "" : o`<aside class="hints" role="note"><b>💡 ${l("مساعد الإعداد (يظهر لك فقط)", "Setup assistant (only you see this)")}</b><ul>${e.map((r) => o`<li>${r}</li>`)}</ul></aside>`;
   }
-  card(e, a = {}) {
+  card(a, e = {}) {
     var r;
-    return o`<article class="pc ${e.available ? "" : "oos"}">
-      <a class="ph" href=${e.url} @click=${() => G(e)}><img src=${e.image} alt=${e.name} loading="lazy" />${(r = a.badges) != null && r.length ? o`<span class="badges">${a.badges}</span>` : ""}</a>
-      <div class="pb"><a class="pn" href=${e.url} @click=${() => G(e)}>${e.name}</a>
-        <div class="pr"><b>${L(e.price)}</b>${e.regular > e.price ? o`<s>${L(e.regular)}</s>` : ""}</div>
-        ${a.rating !== !1 && e.rating > 0 ? o`<div class="rt">★ ${e.rating.toFixed(1)}${e.ratingCount ? o` <small>(${e.ratingCount})</small>` : ""}</div>` : ""}
-        ${a.extra ?? ""}
-        ${a.quick !== !1 ? o`<button class="btn sm" ?disabled=${!e.available} @click=${() => this.add(e)}>${e.available ? l("أضف للسلة", "Add to cart") : l("نفدت الكمية", "Sold out")}</button>` : ""}
+    return o`<article class="pc ${a.available ? "" : "oos"}">
+      <a class="ph" href=${a.url} @click=${() => D(a)}><img src=${a.image} alt=${a.name} loading="lazy" />${(r = e.badges) != null && r.length ? o`<span class="badges">${e.badges}</span>` : ""}</a>
+      <div class="pb"><a class="pn" href=${a.url} @click=${() => D(a)}>${a.name}</a>
+        <div class="pr"><b>${L(a.price)}</b>${a.regular > a.price ? o`<s>${L(a.regular)}</s>` : ""}</div>
+        ${e.rating !== !1 && a.rating > 0 ? o`<div class="rt">★ ${a.rating.toFixed(1)}${a.ratingCount ? o` <small>(${a.ratingCount})</small>` : ""}</div>` : ""}
+        ${e.extra ?? ""}
+        ${e.quick !== !1 ? o`<button class="btn sm" ?disabled=${!a.available} @click=${() => this.add(a)}>${a.available ? l("أضف للسلة", "Add to cart") : l("نفدت الكمية", "Sold out")}</button>` : ""}
       </div></article>`;
   }
-  async add(e, a = 1, r) {
-    G(e, 3), await et(e.id, a, r) ? J(l("تمت الإضافة للسلة", "Added to cart")) : location.href = e.url;
+  async add(a, e = 1, r) {
+    D(a, 3), await at(a.id, e, r) ? J(l("تمت الإضافة للسلة", "Added to cart")) : location.href = a.url;
   }
 };
 I.base = T`
@@ -299,6 +297,8 @@ I.base = T`
   .th-glass .pc, .th-glass .panel { backdrop-filter: blur(14px); }
   .th-accent { --BG: var(--bgc, linear-gradient(135deg, var(--A), var(--A2))); --FG: var(--fgc, #fff); --CARD: var(--cardc, rgba(255,255,255,.12)); }
   .th-dark, .th-midnight, .th-accent { --LINE: rgba(255,255,255,.14); }
+  /* On dark themes a dark store colour disappears; lift it so icons, prices and buttons stay readable. */
+  .th-dark, .th-midnight { --A: color-mix(in srgb, var(--a, var(--color-primary, #b88a44)) 62%, #fff); } .th-dark .btn:not(.ghost), .th-midnight .btn:not(.ghost) { color: #111; } .th-dark .bdg:not(.alt):not(.ok):not(.warn):not(.soft), .th-midnight .bdg:not(.alt):not(.ok):not(.warn):not(.soft) { color: #111; }
   .pt-dots { background-image: radial-gradient(color-mix(in srgb, currentColor 12%, transparent) 1px, transparent 1.4px), var(--BG); background-size: 18px 18px, auto; }
   .pt-grid { background-image: linear-gradient(var(--LINE) 1px, transparent 1px), linear-gradient(90deg, var(--LINE) 1px, transparent 1px), var(--BG); background-size: 36px 36px, 36px 36px, auto; }
   .pt-arabesque { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cpath d='M28 4l7 17 17 7-17 7-7 17-7-17-17-7 17-7z' fill='none' stroke='%23999' stroke-opacity='.18'/%3E%3C/svg%3E"), var(--BG); }
@@ -357,52 +357,52 @@ let k = I;
 lt([
   Y({ type: Object })
 ], k.prototype, "config");
-var bt = Object.defineProperty, z = (t, e, a, r) => {
+var bt = Object.defineProperty, z = (t, a, e, r) => {
   for (var i = void 0, s = t.length - 1, n; s >= 0; s--)
-    (n = t[s]) && (i = n(e, a, i) || i);
-  return i && bt(e, a, i), i;
+    (n = t[s]) && (i = n(a, e, i) || i);
+  return i && bt(a, e, i), i;
 };
-const F = class F extends k {
+const B = class B extends k {
   constructor() {
     super(...arguments), this.back = [], this.out = [], this.rest = [], this.asked = [], this.seq = 0;
   }
-  willUpdate(e) {
-    e.has("config") && this.load();
+  willUpdate(a) {
+    a.has("config") && this.load();
   }
   async load() {
-    const e = ++this.seq, a = this.c, r = (await tt(a.products, p(a.auto_source, "best_selling"), d(a.watch, 24))).items, i = E().avail, s = r.filter((n) => n.available && i[n.id] === !1);
+    const a = ++this.seq, e = this.c, r = (await tt(e.products, p(e.auto_source, "best_selling"), d(e.watch, 24))).items, i = E().avail, s = r.filter((n) => n.available && i[n.id] === !1);
     N((n) => {
       for (const c of r) n.avail[c.id] = c.available;
-    }), e === this.seq && (this.back = s, this.out = r.filter((n) => !n.available).slice(0, d(a.limit, 4)), this.rest = f(a.show_available, !1) ? r.filter((n) => n.available && !s.includes(n)).slice(0, d(a.limit, 4)) : []);
+    }), a === this.seq && (this.back = s, this.out = r.filter((n) => !n.available).slice(0, d(e.limit, 4)), this.rest = h(e.show_available, !1) ? r.filter((n) => n.available && !s.includes(n)).slice(0, d(e.limit, 4)) : []);
   }
-  async notify(e) {
-    var a, r, i;
+  async notify(a) {
+    var e, r, i;
     await S();
     try {
-      await ((i = (r = (a = g()) == null ? void 0 : a.product) == null ? void 0 : r.availabilitySubscribe) == null ? void 0 : i.call(r, { id: e.id })), this.asked = [...this.asked, e.id], J(l("بنعلمك أول ما يتوفر", "We will let you know when it is back"));
+      await ((i = (r = (e = u()) == null ? void 0 : e.product) == null ? void 0 : r.availabilitySubscribe) == null ? void 0 : i.call(r, { id: a.id })), this.asked = [...this.asked, a.id], J(l("بنعلمك أول ما يتوفر", "We will let you know when it is back"));
     } catch {
-      location.href = e.url;
+      location.href = a.url;
     }
   }
   render() {
-    const e = this.c, a = `--cols:${d(e.cols, 4)};--mcols:${d(e.mcols, 2)}`;
+    const a = this.c, e = `--cols:${d(a.cols, 4)};--mcols:${d(a.mcols, 2)}`;
     return !this.back.length && !this.out.length && !this.rest.length ? this.hints([l("لا توجد منتجات نافدة أو راجعة الآن؛ العنصر مخفي عن العملاء.", "Nothing sold out or back right now; hidden from shoppers.")]) || "" : this.shell(
       o`
-      ${this.back.length ? o`<div class="sec-t">✅ ${y(e.back_title, l("رجع للمخزون منذ زيارتك الأخيرة", "Back in stock since your last visit"))}</div>
-        <div class="grid back" style=${a}>${this.back.map((r) => this.card(r, { badges: [o`<span class="bdg ok">${l("رجع!", "Back!")}</span>`] }))}</div>` : ""}
-      ${this.out.length && f(e.show_out, !0) ? o`<div class="sec-t">🔔 ${y(e.out_title, l("نفدت الحين… نعلمك أول ما ترجع", "Sold out, we will tell you when it is back"))}</div>
-        <div class="grid" style=${a}>${this.out.map((r) => this.card(r, { quick: !1, extra: o`<button class="btn sm ghost" ?disabled=${this.asked.includes(r.id)} @click=${() => this.notify(r)}>${this.asked.includes(r.id) ? l("تم ✓", "Done ✓") : l("نبّهني عند التوفر", "Notify me")}</button>` }))}</div>` : ""}
-      ${this.rest.length ? o`<div class="sec-t">${l("متوفر الآن", "Available now")}</div><div class="grid" style=${a}>${this.rest.map((r) => this.card(r))}</div>` : ""}
-      ${f(e.privacy_note, !0) ? o`<p class="note">${l("نتذكر حالة التوفر على جهازك فقط.", "Availability is remembered on your device only.")}</p>` : ""}`,
+      ${this.back.length ? o`<div class="sec-t">✅ ${y(a.back_title, l("رجع للمخزون منذ زيارتك الأخيرة", "Back in stock since your last visit"))}</div>
+        <div class="grid back" style=${e}>${this.back.map((r) => this.card(r, { badges: [o`<span class="bdg ok">${l("رجع!", "Back!")}</span>`] }))}</div>` : ""}
+      ${this.out.length && h(a.show_out, !0) ? o`<div class="sec-t">🔔 ${y(a.out_title, l("نفدت الحين… نعلمك أول ما ترجع", "Sold out, we will tell you when it is back"))}</div>
+        <div class="grid" style=${e}>${this.out.map((r) => this.card(r, { quick: !1, extra: o`<button class="btn sm ghost" ?disabled=${this.asked.includes(r.id)} @click=${() => this.notify(r)}>${this.asked.includes(r.id) ? l("تم ✓", "Done ✓") : l("نبّهني عند التوفر", "Notify me")}</button>` }))}</div>` : ""}
+      ${this.rest.length ? o`<div class="sec-t">${l("متوفر الآن", "Available now")}</div><div class="grid" style=${e}>${this.rest.map((r) => this.card(r))}</div>` : ""}
+      ${h(a.privacy_note, !0) ? o`<p class="note">${l("نتذكر حالة التوفر على جهازك فقط.", "Availability is remembered on your device only.")}</p>` : ""}`,
       { eyebrow: l("رادار التوفر", "Restock radar"), title: "" }
     );
   }
 };
-F.styles = [k.base, T`
+B.styles = [k.base, T`
     .sec-t { font-weight: 800; margin: 6px 0 12px; display: flex; gap: 8px; align-items: center; } .sec-t::after { content: ''; flex: 1; height: 1px; background: var(--LINE); }
     .back .pc { outline: 2px solid #16a34a; } .note { font-size: 12px; opacity: .7; }
   `];
-let x = F;
+let x = B;
 z([
   C()
 ], x.prototype, "back");

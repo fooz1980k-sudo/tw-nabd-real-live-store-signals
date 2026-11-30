@@ -16,6 +16,8 @@ export default class NabdCartGoals extends Smart {
     .pt { position: absolute; top: 50%; translate: 50% -50%; display: grid; justify-items: center; inset-inline-end: auto; }
     .pt i { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--CARD); border: 3px solid var(--LINE); font-style: normal; font-size: 16px; transition: all .4s; }
     .pt.ok i { border-color: var(--A); background: var(--A); transform: scale(1.1); } .pt small { position: absolute; top: 40px; white-space: nowrap; font-size: 11px; font-weight: 700; opacity: .8; }
+    .leg { display: none; flex-wrap: wrap; gap: 6px; margin-top: -14px; } .leg span { font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 99px; background: color-mix(in srgb, var(--A) 8%, transparent); } .leg span.ok { background: var(--A); color: #fff; }
+    @media (max-width: 700px) { .pt small { display: none; } .track { margin: 22px 8px 26px; } .leg { display: flex; } }
     .gap { display: flex; gap: 12px; align-items: center; padding: 10px; border-radius: 16px; background: color-mix(in srgb, var(--A) 8%, transparent); }
     .gap img { width: 56px; height: 56px; border-radius: 12px; object-fit: cover; } .gap div { flex: 1; font-size: 14px; } .gap b { display: block; }
     .bar-fixed { position: fixed; z-index: 60; inset: auto 0 0 0; background: var(--CARD); box-shadow: 0 -10px 30px -12px #0004; padding: 10px 16px 6px; }
@@ -35,6 +37,7 @@ export default class NabdCartGoals extends Smart {
       <div class="msg">${next && parts.length === 2 ? html`${parts[0]}<b>${money(gap)}</b>${parts[1]}` : msg}</div>
       <div class="track"><div class="fill" style=${`width:${Math.min(100, (total / max) * 100)}%`}></div>
         ${goals.map((g) => html`<div class="pt ${total >= g.at ? 'ok' : ''}" style=${`inset-inline-start:calc(${(g.at / max) * 100}% - 17px);translate:0 -50%`}><i>${g.emoji}</i><small>${g.label} · ${money(g.at)}</small></div>`)}</div>
+      <div class="leg">${goals.map((g) => html`<span class=${total >= g.at ? 'ok' : ''}>${g.emoji} ${g.label} · ${money(g.at)}</span>`)}</div>
       ${closer && bool(c.suggest, true) ? html`<div class="gap"><img src=${closer.image} alt="" /><div>${L(c.suggest_text, t('يكمّل لك الهدف:', 'Closes the gap:'))}<b>${closer.name} · ${money(closer.price)}</b></div><button class="btn sm" @click=${() => this.add(closer)}>${t('أضف', 'Add')}</button></div>` : ''}
     </div>`;
     if (opt(c.position, 'inline') === 'fixed') return this.hiddenNow() ? nothing : html`<div class="${this.cls()} bar-fixed" style=${this.vars()}>${body}</div>`;
