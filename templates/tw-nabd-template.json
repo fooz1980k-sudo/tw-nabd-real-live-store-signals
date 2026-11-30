@@ -2536,17 +2536,17 @@
             {
               "amount": 200,
               "emoji": "🚚",
-              "label": "شحن مجاني"
+              "label": "مثال: شحن مجاني"
             },
             {
               "amount": 400,
               "emoji": "🎁",
-              "label": "هدية مجانية"
+              "label": "مثال: هدية"
             },
             {
               "amount": 700,
               "emoji": "💎",
-              "label": "خصم 10%"
+              "label": "مثال: خصم"
             }
           ]
         },
@@ -4076,7 +4076,7 @@
           "format": "textarea",
           "required": false,
           "maxLength": 400,
-          "value": "🚚 شحن سريع لكل مدن المملكة, 🔒 دفع آمن ومضمون",
+          "value": "مثال: اكتب جملتك هنا, مثال: ميزة متجرك هنا",
           "placeholder": "",
           "multilanguage": true
         },
