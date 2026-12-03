@@ -27,7 +27,7 @@ restock = dict(title="نبض · رادار التوفر", icon="sicon-bell-ring"
     PROD(label="المنتجات المراقبة (فارغة = تلقائي)", mx=40), RADIO("auto_source", "المصدر التلقائي", SOURCES), NUM("watch", "عدد المنتجات المراقبة", 24, 4, 48), NUM("limit", "أقصى عدد في كل قسم", 4, 1, 12),
     T("back_title", "عنوان «رجع للمخزون»", "رجع للمخزون منذ زيارتك الأخيرة", mx=60), SW("show_out", "إظهار النافد مع «نبّهني»", True), T("out_title", "عنوان النافد", "نفدت الحين… نعلمك أول ما ترجع", mx=60),
     SW("show_available", "إظهار المتوفر أيضاً"), SW("privacy_note", "ملاحظة الخصوصية", True)] + GRIDF()[1:] + DESIGN())
-ticker = dict(title="نبض · شريط نبض المتجر", icon="sicon-pulse", name="nabd-ticker", fields=[
+ticker = dict(title="نبض · شريط نبض المتجر", icon="sicon-heart-rate", name="nabd-ticker", fields=[
     SW("f_offers", "عدد المنتجات المخفّضة الآن", True), SW("f_biggest", "أعلى خصم حالي", True), SW("f_low", "منتجات أوشكت على النفاد", True), NUM("low", "حد «أوشك على النفاد»", 5, 1, 30),
     SW("f_new", "أحدث منتج وصل", True), SW("f_top", "الأعلى تقييماً", True), SW("f_from", "أقل سعر في المتجر", True), TA("custom", "جمل إضافية منك (مفصولة بفواصل)", "مثال: اكتب جملتك هنا, مثال: ميزة متجرك هنا", mx=400),
     SW("links", "كل جملة تفتح منتجها", True), NUM("speed", "مدة الدورة (ثانية)", 40, 10, 120), COLOR("bar_bg", "لون الشريط", "#111111"), COLOR("bar_text", "لون النص", "#ffffff")] + DESIGN())
